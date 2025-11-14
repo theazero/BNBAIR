@@ -1,0 +1,78 @@
+/* Custom styles for BnbAir - Figma Design */
+
+.gradient-hero {
+  background: linear-gradient(135deg, #E8D89F 0%, #9BC4BC 100%);
+}
+
+.bg-beige {
+  background-color: #E8DCC8;
+}
+
+.bg-sand {
+  background-color: #E8DCC8;
+}
+
+.text-primary-blue {
+  color: #6B7FED;
+}
+
+.bg-primary-blue {
+  background-color: #6B7FED;
+}
+
+.bg-primary-blue:hover {
+  background-color: #5A6FDC;
+}
+
+.text-dark-gray {
+  color: #4A4A4A;
+}
+
+.text-medium-gray {
+  color: #7A7A7A;
+}
+
+/* Popup overlay */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.popup-content {
+  background-color: #E8DCC8;
+  border-radius: 1rem;
+  padding: 2.5rem 3rem;
+  max-width: 90%;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .mobile-full {
+    width: 100% !important;
+  }
+  
+  .popup-content {
+    padding: 2rem;
+  }
+}
+
+/* Smooth transitions */
+button, a {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #6B7FED;
+  outline-offset: 2px;
+}
+
