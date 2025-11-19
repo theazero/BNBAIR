@@ -6,7 +6,8 @@ export interface SearchFilters {
 }
 
 export interface Listing {
-  id: number;
+  _id: string;  // MongoDB ObjectId
+  id?: string;  // Alias for _id
   city: string;
   title: string;
   description: string;
@@ -17,15 +18,15 @@ export interface Listing {
 }
 
 export interface Booking {
-  id?: number;
-  listingId: number;
+  id?: string;
+  listingId: string;  // MongoDB ObjectId
   city: string;
   title: string;
   checkIn: string;
   checkOut: string;
   guests: number;
   totalPrice: number;
-  userId?: number | null;
+  userId?: string | null;
   userEmail?: string;
   userName?: string;
   createdAt?: Date;
@@ -33,7 +34,7 @@ export interface Booking {
 }
 
 export interface User {
-  id: number;
+  id: string;  // MongoDB ObjectId
   email: string;
   name: string;
   password?: string;

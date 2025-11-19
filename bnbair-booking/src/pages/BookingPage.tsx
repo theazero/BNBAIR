@@ -5,7 +5,7 @@ import { SearchFilters, Booking, Listing } from '../types'
 import Header from '../components/Header'
 
 type BookingPageProps = {
-  listingId: number
+  listingId: string  // MongoDB ObjectId
   filters: SearchFilters
   onConfirm: (booking: Booking) => void
   onBack: () => void

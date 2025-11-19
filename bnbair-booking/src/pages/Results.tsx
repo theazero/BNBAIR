@@ -46,7 +46,7 @@ export default function Results() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {filtered.map((l) => (
-              <div key={l.id} className="flex flex-col items-center">
+              <div key={l._id} className="flex flex-col items-center">
                 <h3 className="text-lg font-medium text-medium-gray mb-3">{l.city}</h3>
                 <div className="w-full bg-white rounded-2xl shadow-md overflow-hidden mb-3">
                   <img
@@ -57,7 +57,7 @@ export default function Results() {
                 </div>
                 <button
                   className="bg-primary-blue text-white px-5 py-1.5 rounded-md text-sm font-medium hover:bg-opacity-90 uppercase"
-                  onClick={() => navigate(`/booking/${l.id}`)}
+                  onClick={() => navigate(`/booking/${l._id}`)}
                 >
                   Create Here
                 </button>

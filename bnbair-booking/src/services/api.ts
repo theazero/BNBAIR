@@ -33,7 +33,7 @@ async function fetchJSON<T>(url: string, options: RequestInit = {}): Promise<T> 
 export const listingsAPI = {
   getAll: () => fetchJSON<Listing[]>('/listings'),
   
-  getById: (id: number) => fetchJSON<Listing>(`/listings/${id}`),
+  getById: (id: string) => fetchJSON<Listing>(`/listings/${id}`),  // MongoDB ObjectId
   
   search: (city?: string, guests?: number) => {
     const params = new URLSearchParams();
@@ -47,7 +47,7 @@ export const listingsAPI = {
 export const bookingsAPI = {
   getAll: () => fetchJSON<Booking[]>('/bookings'),
   
-  getById: (id: number) => fetchJSON<Booking>(`/bookings/${id}`),
+  getById: (id: string) => fetchJSON<Booking>(`/bookings/${id}`),  // MongoDB ObjectId
   
   create: (bookingData: Omit<Booking, 'id' | 'createdAt' | 'status'>) => 
     fetchJSON<Booking>('/bookings', {

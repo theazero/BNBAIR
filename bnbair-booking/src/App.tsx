@@ -102,7 +102,7 @@ type ResultsRouteProps = { filters: SearchFilters }
 
 function ResultsRoute({ filters }: ResultsRouteProps) {
   const navigate = useNavigate()
-  const handleSelectListing = (id: number) => {
+  const handleSelectListing = (id: string) => {
     navigate(`/booking/${id}`)
   }
   return (
@@ -122,7 +122,7 @@ type BookingRouteProps = {
 function BookingRoute({ filters, setBooking }: BookingRouteProps) {
   const { id } = useParams()
   const navigate = useNavigate()
-  const listingId = Number(id)
+  const listingId = id || ''  // MongoDB ObjectId is a string
 
   const handleConfirm = (bookingData: Booking) => {
     setBooking(bookingData)

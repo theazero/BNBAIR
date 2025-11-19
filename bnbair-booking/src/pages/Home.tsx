@@ -142,7 +142,7 @@ export default function Home({ onSearch }: HomeProps) {
             <div className="space-y-5">
               {listings.slice(0, 2).map((l) => (
                 <img
-                  key={l.id}
+                  key={l._id}
                   src={l.image}
                   alt={l.title}
                   className="w-full rounded-[2rem] h-64 object-cover shadow-lg"
