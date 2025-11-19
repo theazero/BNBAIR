@@ -1,67 +1,59 @@
 import express from 'express';
-import { db } from '../data/database.js';
+import Booking from '../models/Booking.js';
+import Listing from '../models/Listing.js';
 import { authenticateToken } from '../middleware/auth.js';
 
 const router = express.Router();
 
-// GET all bookings (protected route - requires authentication)
-router.get('/', authenticateToken, (req, res) => {
+// GET all bookings - now returns all bookings (for guest users too)
+router.get('/', async (req, res) => {
   try {
-    // If user is authenticated, return only their bookings
-    const userId = req.user?.id;
-    
-    if (userId) {
-      const userBookings = db.getBookingsByUserId(userId);
-      return res.json(userBookings);
-    }
-    
-    // Admin could see all bookings
-    const bookings = db.getAllBookings();
+    // Return all bookings without authentication requirement
+    // In production, you'd want to filter by user or require authentication
+    const bookings = await Booking.find().sort({ createdAt: -1 });
     res.json(bookings);
   } catch (error) {
+    console.error('Error fetching bookings:', error);
     res.status(500).json({ error: 'Failed to fetch bookings' });
   }
 });
 
-// GET bookings by user ID
-router.get('/user/:userId', authenticateToken, (req, res) => {
+// GET bookings by user ID (protected)
+router.get('/user/:userId', authenticateToken, async (req, res) => {
   try {
     // Check if user is requesting their own bookings
-    if (req.user.id !== parseInt(req.params.userId)) {
+    if (req.user.id !== req.params.userId) {
       return res.status(403).json({ error: 'Access denied' });
     }
     
-    const bookings = db.getBookingsByUserId(req.params.userId);
+    const bookings = await Booking.find({ userId: req.params.userId }).sort({ createdAt: -1 });
     res.json(bookings);
   } catch (error) {
+    console.error('Error fetching user bookings:', error);
     res.status(500).json({ error: 'Failed to fetch bookings' });
   }
 });
 
 // GET booking by ID
-router.get('/:id', authenticateToken, (req, res) => {
+router.get('/:id', async (req, res) => {
   try {
-    const booking = db.getBookingById(req.params.id);
+    const booking = await Booking.findById(req.params.id);
     
     if (!booking) {
       return res.status(404).json({ error: 'Booking not found' });
     }
     
-    // Check if user owns this booking
-    if (booking.userId !== req.user.id) {
-      return res.status(403).json({ error: 'Access denied' });
-    }
-    
     res.json(booking);
   } catch (error) {
+    console.error('Error fetching booking:', error);
     res.status(500).json({ error: 'Failed to fetch booking' });
   }
 });
 
 // POST create new booking
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   try {
-    const { listingId, checkIn, checkOut, guests, totalPrice, userEmail, userName } = req.body;
+    const { listingId, city, title, checkIn, checkOut, guests, totalPrice, userEmail, userName } = req.body;
     
     // Validate required fields
     if (!listingId || !checkIn || !checkOut || !guests) {
@@ -69,16 +61,16 @@ router.post('/', (req, res) => {
     }
     
     // Verify listing exists
-    const listing = db.getListingById(listingId);
+    const listing = await Listing.findById(listingId);
     if (!listing) {
       return res.status(404).json({ error: 'Listing not found' });
     }
     
     // Create booking
-    const bookingData = {
-      listingId: parseInt(listingId),
-      city: listing.city,
-      title: listing.title,
+    const newBooking = new Booking({
+      listingId,
+      city: city || listing.city,
+      title: title || listing.title,
       checkIn,
       checkOut,
       guests: parseInt(guests),
@@ -86,9 +78,10 @@ router.post('/', (req, res) => {
       userEmail: userEmail || 'guest@example.com',
       userName: userName || 'Guest User',
       userId: req.user?.id || null, // If authenticated
-    };
+      status: 'confirmed',
+    });
     
-    const newBooking = db.createBooking(bookingData);
+    await newBooking.save();
     res.status(201).json(newBooking);
   } catch (error) {
     console.error('Booking error:', error);
@@ -97,30 +90,25 @@ router.post('/', (req, res) => {
 });
 
 // DELETE booking
-router.delete('/:id', authenticateToken, (req, res) => {
+router.delete('/:id', authenticateToken, async (req, res) => {
   try {
-    const booking = db.getBookingById(req.params.id);
+    const booking = await Booking.findById(req.params.id);
     
     if (!booking) {
       return res.status(404).json({ error: 'Booking not found' });
     }
     
     // Check if user owns this booking
-    if (booking.userId !== req.user.id) {
+    if (booking.userId && booking.userId.toString() !== req.user.id) {
       return res.status(403).json({ error: 'Access denied' });
     }
     
-    const deleted = db.deleteBooking(req.params.id);
-    
-    if (deleted) {
-      res.json({ message: 'Booking deleted successfully' });
-    } else {
-      res.status(500).json({ error: 'Failed to delete booking' });
-    }
+    await Booking.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Booking deleted successfully' });
   } catch (error) {
+    console.error('Error deleting booking:', error);
     res.status(500).json({ error: 'Failed to delete booking' });
   }
 });
 
 export default router;
-
