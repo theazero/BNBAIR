@@ -2,200 +2,360 @@
 
 En fullstack webbapplikation för att boka kreativa boenden, inspirerad av Airbnb men specialiserad för konstnärer, musiker, författare och andra kreativa personer.
 
-## 🌟 Funktioner
+## Beskrivning
 
-### Frontend
-- ✅ **Modern React-applikation** med TypeScript
-- ✅ **Responsiv design** med Tailwind CSS
-- ✅ **Sökfunktionalitet** för boenden
-- ✅ **Bokningssystem** med datum och gästhantering
-- ✅ **Användarautentisering** (registrering och inloggning)
-- ✅ **Mina bokningar** - översikt över gjorda bokningar
-- ✅ **Snabb navigation** mellan sidor med React Router
+BnbAir är en komplett bokningsplattform som kombinerar modern frontend-teknologi med en robust backend och persistent databas. Applikationen erbjuder sökfunktionalitet, användarautentisering, bokningshantering och en responsiv design som fungerar på alla enheter.
 
-### Backend
-- ✅ **RESTful API** med Node.js/Express
-- ✅ **Användarhantering** med bcrypt och JWT
-- ✅ **CRUD-operationer** för bokningar och boenden
-- ✅ **API-dokumentation**
-- ✅ **CORS-stöd** för frontend-integration
+### Slutgiltig Webbapplikation
 
-### Design & UX
-- ✅ **Responsiv design** för mobil, tablet och desktop
-- ✅ **Moderna UI-komponenter** med rundade hörn och skuggor
-- ✅ **Gradient bakgrunder** för visuell appeal
-- ✅ **Tillgänglighet** med focus states
-- ✅ **Snabba laddningstider**
+Applikationen består av:
+- 7 kompletta sidor med React Router navigation
+- MongoDB Atlas databas för permanent datalagring
+- JWT-baserad autentisering för säker inloggning
+- RESTful API med CRUD-operationer
+- Responsiv design implementerad enligt Figma-specifikation
+- Type-safe kod med TypeScript i hela frontend
 
-## 📁 Projektstruktur
+## Implementerade Funktioner
+
+### Användarfunktioner
+- **Sök boenden** - Filtrera på stad, datum och antal gäster
+- **Boka boende** - Välj datum, antal gäster och bekräfta bokning
+- **Registrera konto** - Skapa användarkonto med krypterat lösenord
+- **Logga in/ut** - Säker JWT-baserad autentisering
+- **Mina bokningar** - Se alla gjorda bokningar för inloggad användare
+- **Bekräftelse popup** - Visuell feedback efter slutförd bokning
+
+### Tekniska Funktioner
+- **Persistent databas** - All data sparas permanent i MongoDB Atlas
+- **Password hashing** - Bcrypt för säker lösenordshantering
+- **Token-baserad auth** - JWT för sessionhantering
+- **API integration** - Type-safe API service med generics
+- **State management** - React hooks (useState, useEffect, useMemo)
+- **Responsive design** - Tailwind CSS med breakpoints för alla enheter
+- **Error handling** - Graceful fallbacks och felmeddelanden
+
+## Övergripande Struktur
 
 ```
 BNBAIR-main/
-├── bnbair-booking/          # Frontend (React + TypeScript + Tailwind)
+├── bnbair-booking/                    # FRONTEND
 │   ├── src/
-│   │   ├── pages/           # Sidkomponenter (TypeScript)
-│   │   ├── services/        # API-integration med type-safe generics
-│   │   ├── data/            # Typed mock data (.ts)
-│   │   └── types.ts         # Centrala TypeScript interfaces
-│   ├── public/              # Statiska filer
-│   ├── TYPESCRIPT.md        # TypeScript dokumentation
+│   │   ├── pages/                     # 7 sidkomponenter
+│   │   │   ├── Home.tsx              # Startsida med sök
+│   │   │   ├── Results.tsx           # Sökresultat
+│   │   │   ├── BookingPage.tsx       # Bokningssida
+│   │   │   ├── ConfirmationPage.tsx  # Bekräftelse
+│   │   │   ├── LoginPage.tsx         # Inloggning
+│   │   │   ├── RegisterPage.tsx      # Registrering
+│   │   │   └── MyBookingsPage.tsx    # Mina bokningar
+│   │   ├── components/               # Återanvändbara komponenter
+│   │   │   └── Header.tsx           # Navigation & user menu
+│   │   ├── services/                # API kommunikation
+│   │   │   └── api.ts               # Type-safe API service
+│   │   ├── data/                    # Mock data
+│   │   │   └── mockData.ts          # TypeScript data
+│   │   ├── types.ts                 # TypeScript interfaces
+│   │   ├── App.tsx                  # Huvudkomponent & routing
+│   │   ├── App.css                  # Custom styles (Figma colors)
+│   │   └── index.css                # Tailwind imports
+│   ├── public/                       # Statiska filer
+│   │   ├── artist-studio-1.jpg
+│   │   ├── artist-studio-2.jpg
+│   │   └── artist-studio-3.jpg
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/                          # BACKEND
+│   ├── routes/                       # API routes
+│   │   ├── auth.js                  # POST /register, /login, GET /verify
+│   │   ├── bookings.js              # GET /, /:id, POST /, DELETE /:id
+│   │   └── listings.js              # GET /, /:id, /search
+│   ├── models/                       # Mongoose schemas
+│   │   ├── User.js                  # User model
+│   │   ├── Listing.js               # Listing model
+│   │   └── Booking.js               # Booking model
+│   ├── middleware/                   # Express middleware
+│   │   └── auth.js                  # JWT authentication
+│   ├── config/                       # Konfiguration
+│   │   └── database.js              # MongoDB connection
+│   ├── scripts/                      # Utility scripts
+│   │   └── seedListings.js          # Seeda initial data
+│   ├── public/                       # Statiska filer (bilder)
+│   ├── server.js                     # Server entry point
+│   ├── .env                          # Environment variabler (EJ i Git)
+│   ├── ENV_TEMPLATE.txt              # Template för .env
+│   ├── MONGODB_SETUP.md              # MongoDB setup guide
 │   └── package.json
 │
-├── backend/                 # Backend (Node.js + Express)
-│   ├── routes/              # API routes
-│   │   ├── auth.js         # Autentisering
-│   │   ├── bookings.js     # Bokningar
-│   │   └── listings.js     # Boenden
-│   ├── middleware/          # Express middleware
-│   ├── data/               # Databas (in-memory)
-│   ├── server.js           # Server entry point
-│   └── package.json
-│
-└── README.md               # Denna fil
+├── README.md                         # Denna fil
+├── DEPLOY.md                         # Deployment guide
+└── .gitignore                        # Ignorera .env, node_modules, etc.
 ```
 
-## 🚀 Installation & Körning
+## Teknologier
+
+### Frontend
+| Teknologi | Version | Syfte |
+|-----------|---------|-------|
+| React | 19.1.1 | UI framework |
+| TypeScript | 5.x | Type safety |
+| Tailwind CSS | 4.1.17 | Styling |
+| React Router | 7.0.0 | Navigation (7 routes) |
+| Vite | 7.1.12 | Build tool & dev server |
+
+### Backend
+| Teknologi | Version | Syfte |
+|-----------|---------|-------|
+| Node.js | 16+ | Runtime |
+| Express.js | 4.18.2 | Web framework |
+| MongoDB | Atlas | Cloud databas |
+| Mongoose | 8.20.0 | MongoDB ODM |
+| JWT | 9.0.2 | Authentication |
+| bcryptjs | 2.4.3 | Password hashing |
+| CORS | 2.8.5 | Cross-origin requests |
+| dotenv | 16.3.1 | Environment variabler |
+
+## Installation & Körning
 
 ### Förutsättningar
 - Node.js (v16 eller senare)
 - npm eller yarn
+- MongoDB Atlas konto (eller lokal MongoDB)
 
-### Backend
+### 1. Backend Setup
 
-1. Gå till backend-mappen:
 ```bash
 cd backend
-```
-
-2. Installera dependencies:
-```bash
 npm install
 ```
 
-3. Starta servern:
+**Skapa .env fil:**
+```env
+PORT=3002
+NODE_ENV=development
+MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/bnbair?retryWrites=true&w=majority
+JWT_SECRET=your-secret-key
+FRONTEND_URL=http://localhost:5173
+```
+
+**Seeda databasen (första gången):**
+```bash
+npm run seed
+```
+
+**Starta backend:**
 ```bash
 npm start
 ```
 
-Backend körs nu på `http://localhost:3001`
+Backend körs på: `http://localhost:3002`
 
-### Frontend
+### 2. Frontend Setup
 
-1. Öppna en ny terminal och gå till frontend-mappen:
 ```bash
 cd bnbair-booking
-```
-
-2. Installera dependencies:
-```bash
 npm install
-```
-
-3. Starta utvecklingsservern:
-```bash
 npm run dev
 ```
 
-Frontend körs nu på `http://localhost:5173`
+Frontend körs på: `http://localhost:5173`
 
-## 🔧 Teknologier
+## API Dokumentation
 
-### Frontend
-- **React 19** - UI framework
-- **TypeScript** - Full type safety med interfaces och generics
-- **Tailwind CSS 4** - Styling
-- **React Router 7** - Navigation
-- **Vite** - Build tool med TypeScript support
+### Authentication Endpoints
+| Method | Endpoint | Beskrivning | Auth |
+|--------|----------|-------------|------|
+| POST | `/api/auth/register` | Registrera ny användare | Nej |
+| POST | `/api/auth/login` | Logga in | Nej |
+| GET | `/api/auth/verify` | Verifiera token | Ja |
 
-### Backend
-- **Node.js** - Runtime
-- **Express.js** - Web framework
-- **JWT** - Authentication
-- **bcryptjs** - Password hashing
-- **CORS** - Cross-origin resource sharing
+### Listings Endpoints
+| Method | Endpoint | Beskrivning | Auth |
+|--------|----------|-------------|------|
+| GET | `/api/listings` | Hämta alla boenden | Nej |
+| GET | `/api/listings/:id` | Hämta specifikt boende | Nej |
+| GET | `/api/listings?city=Berlin&guests=2` | Sök boenden | Nej |
 
-## 📚 API Endpoints
+### Bookings Endpoints
+| Method | Endpoint | Beskrivning | Auth |
+|--------|----------|-------------|------|
+| GET | `/api/bookings` | Hämta användarens bokningar | Ja |
+| GET | `/api/bookings/:id` | Hämta specifik bokning | Ja |
+| POST | `/api/bookings` | Skapa ny bokning | Nej* |
+| DELETE | `/api/bookings/:id` | Ta bort bokning | Ja |
 
-### Authentication
-- `POST /api/auth/register` - Registrera ny användare
-- `POST /api/auth/login` - Logga in
-- `GET /api/auth/verify` - Verifiera token
+*Bokningar kan skapas som gäst, men kopplas till användare om inloggad
 
-### Listings (Boenden)
-- `GET /api/listings` - Hämta alla boenden
-- `GET /api/listings/:id` - Hämta specifikt boende
-- `GET /api/listings?city=Berlin&guests=2` - Sök boenden
+## Databas
 
-### Bookings (Bokningar)
-- `GET /api/bookings` - Hämta bokningar (kräver auth)
-- `GET /api/bookings/:id` - Hämta specifik bokning
-- `POST /api/bookings` - Skapa bokning
-- `DELETE /api/bookings/:id` - Ta bort bokning (kräver auth)
+### MongoDB Atlas Collections
 
-## 💾 Databas
+**users** - Användarkonton
+```javascript
+{
+  _id: ObjectId,
+  name: String,
+  email: String (unique),
+  password: String (hashed),
+  createdAt: Date
+}
+```
 
-För utveckling används en in-memory databas. Data sparas i `backend/data/database.js`.
+**listings** - Boenden
+```javascript
+{
+  _id: ObjectId,
+  city: String,
+  title: String,
+  description: String,
+  pricePerNight: Number,
+  maxGuests: Number,
+  image: String,
+  amenities: [String],
+  createdAt: Date
+}
+```
 
-För produktion rekommenderas:
-- **MongoDB** med Mongoose
-- **PostgreSQL** med Sequelize eller Prisma
-- **MySQL** med Sequelize
+**bookings** - Bokningar
+```javascript
+{
+  _id: ObjectId,
+  listingId: ObjectId (ref: Listing),
+  userId: ObjectId (ref: User),
+  city: String,
+  title: String,
+  checkIn: String,
+  checkOut: String,
+  guests: Number,
+  totalPrice: Number,
+  userEmail: String,
+  userName: String,
+  status: String,
+  createdAt: Date
+}
+```
 
-## 🎨 Design
+## Design & UX
 
-Designen är inspirerad av Airbnb men med en kreativ twist:
-- **Färgschema**: Sandfärger (#f5e6d3, #e8d4ba) för en varm, kreativ känsla
-- **Typografi**: System fonts för snabb laddning
-- **Rundade hörn** och **mjuka skuggor** för modern look
-- **Responsiv grid** för alla skärmstorlekar
+### Figma Design Implementation
+- **Färgschema**: 
+  - Primary Blue: `#6B7FED`
+  - Beige: `#E8DCC8`
+  - Gradient: `#E8D89F` → `#9BC4BC`
+  - Dark Gray: `#4A4A4A`
+  - Medium Gray: `#7A7A7A`
 
-## 🔐 Säkerhet
+- **Komponenter**:
+  - Rundade kort (rounded-2xl)
+  - Mjuka skuggor (shadow-md, shadow-lg)
+  - Gradient bakgrunder
+  - Hover-effekter
+  - Focus states för tillgänglighet
 
-- Lösenord hashas med bcrypt
-- JWT för säker autentisering
-- CORS-konfiguration för säker frontend-integration
-- Input-validering på både frontend och backend
+### Responsiv Design
+| Device | Breakpoint | Layout |
+|--------|-----------|---------|
+| Mobil | 320px+ | Single column |
+| Tablet | 768px+ | 2 columns grid |
+| Desktop | 1024px+ | Multi-column layouts |
 
-## 📱 Responsiv Design
+## Säkerhet
 
-Applikationen är fullt responsiv och fungerar på:
-- 📱 Mobil (320px och uppåt)
-- 📱 Tablet (768px och uppåt)
-- 💻 Desktop (1024px och uppåt)
+- Password Hashing - bcrypt med salt rounds
+- JWT Tokens - Säker sessionhantering
+- CORS Configuration - Endast tillåtna origins
+- Input Validation - Frontend och backend
+- Environment Variables - Känslig data i .env (ej i Git)
+- MongoDB Injection Protection - Mongoose escaping
 
-## 🧪 Testning
+## Testning
 
-Frontend använder Tailwind CSS classes som är testade och fungerar cross-browser.
+### Manuell Testning
+1. Starta backend och frontend
+2. Öppna `http://localhost:5173`
+3. Testa följande flöden:
+   - Sök boenden (stad, datum, gäster)
+   - Registrera nytt konto
+   - Logga in med skapat konto
+   - Boka ett boende
+   - Visa "Mina bokningar"
+   - Logga ut
+   - Testa responsiv design (mobil, tablet, desktop)
 
-För att testa applikationen:
-1. Starta både backend och frontend
-2. Öppna `http://localhost:5173` i webbläsaren
-3. Testa registrering, inloggning, sökning och bokning
+### API Testning
+```bash
+# Health check
+curl http://localhost:3002/api/health
 
-## 📝 Framtida Förbättringar
+# Get listings
+curl http://localhost:3002/api/listings
 
-- [ ] Implementera riktig databas (MongoDB/PostgreSQL)
-- [ ] Lägg till bilduppladdning för boenden
-- [ ] Implementera betalning (Stripe)
-- [ ] Lägg till recensioner och betyg
-- [ ] E-postbekräftelser för bokningar
-- [ ] Admin-panel för att hantera boenden
-- [ ] Favoriter/önskelista
-- [ ] Kartvyn med Google Maps
-- [ ] Flerspråksstöd (i18n)
-- [ ] Dark mode
+# Register user
+curl -X POST http://localhost:3002/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Test User","email":"test@example.com","password":"test123"}'
+```
 
-## 👥 Författare
+## Screenshots & Demo
 
-Utvecklat som en gruppuppgift för webbutvecklingskurs.
+### Sidor
+1. **Home** - Sökformulär + populära platser + inspiration
+2. **Results** - Grid med tillgängliga boenden
+3. **Booking** - Detaljerad bokningssida med datumval
+4. **Confirmation** - Popup med bokningsbekräftelse
+5. **Login** - Inloggningsformulär
+6. **Register** - Registreringsformulär
+7. **My Bookings** - Lista över användarens bokningar
 
-## 📄 Licens
+## Deployment
+
+Se `DEPLOY.md` för detaljerade instruktioner om deployment till:
+- Vercel (Frontend)
+- Render/Railway (Backend)
+- MongoDB Atlas (Databas)
+
+## Kravuppfyllelse
+
+### Godkänt (G)
+- Responsivt gränssnitt (mobil, tablet, desktop)
+- React + Vite
+- React Router (routing)
+- Tailwind CSS (styling)
+- React state/hooks (state management)
+- Node.js/Express backend
+- CRUD för boenden (läs och skapa)
+- Bokningar (skapa och hämta)
+- Användarkonton (registrering och inloggning)
+- Frontend-backend integration
+
+### Väl Godkänt (VG) - Bonusfunktioner
+- TypeScript i hela frontend
+- MongoDB Atlas (cloud databas)
+- Mongoose ODM
+- JWT authentication
+- Password hashing
+- Protected routes
+- Error handling
+- Figma design implementation
+
+## Författare
+
+Utvecklat för webbutvecklingskurs.
+
+## Licens
 
 Detta projekt är skapat för utbildningsändamål.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- Design inspirerad av Airbnb
-- Bilder från Unsplash
-- Icons från Tailwind CSS
+- Design inspirerad av Figma-prototyp
+- Bilder från Unsplash (Annie Spratt, Redd Francisco, Fabienne Hübener)
+- MongoDB Atlas för databas hosting
+- Tailwind CSS för styling framework
 
+---
+
+**GitHub Repository:** https://github.com/theazero/BNBAIR
+
+**För support:** Se `backend/MONGODB_SETUP.md` för MongoDB setup
